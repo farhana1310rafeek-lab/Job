@@ -188,6 +188,11 @@ tr:last-child td{border-bottom:0}
   /* CONFIG: paste your Google Apps Script web app URL (see README.md) */
   var SHEET_URL='https://script.google.com/macros/s/AKfycbxDrbAdawmDreyrWg-vwcHCYhKwB2EPtpPgL7FPnK0jzyNV5w1BoTgwlGc3FqEIaVuHbw/exec';
   var cred=null;
+  function explain(e){
+    if(e instanceof SyntaxError)return 'Google sent back a sign-in page instead of data. In Apps Script open Deploy > Manage deployments > Edit, set "Who has access" to Anyone, choose "New version", and deploy.';
+    if(e instanceof TypeError)return 'Cannot reach Google Sheets. Check that the URL ends in /exec and that "Who has access" is set to Anyone in the deployment.';
+    return 'Google Sheets rejected the entry: '+(e&&e.message?e.message:'unknown error');
+  }
   async function api(payload){
     var res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(payload)});
     return res.json();
@@ -284,7 +289,7 @@ tr:last-child td{border-bottom:0}
     try{
       var j=await api({action:'submit',record:rec});
       if(!j.ok)throw new Error(j.error||'failed');
-    }catch(e){b.disabled=false;note('note2','Could not submit. Check your connection and try again.',false);return}
+    }catch(e){b.disabled=false;note('note2',explain(e),false);return}
     lastRec=rec;try{localStorage.removeItem(KEY)}catch(e){}
     $('dn').textContent=rec.name;$('pv').style.display='none';$('done').style.display='block';b.disabled=false;
   });
@@ -315,7 +320,7 @@ tr:last-child td{border-bottom:0}
       var j=await api({action:'list',u:u,k:pw});
       if(!j.ok){$('lerr').textContent=j.error==='unauthorized'?'Incorrect username or password.':'Could not sign in: '+j.error;return}
       authed=true;cred={u:u,k:pw};$('p').value='';$('lerr').textContent='';location.hash='admin';route();
-    }catch(err){$('lerr').textContent='Could not reach Google Sheets. Check the SHEET_URL setting.'}
+    }catch(err){$('lerr').textContent=explain(err)}
   });
   $('out').addEventListener('click',function(){authed=false;cred=null;rows=[];$('u').value='';location.hash='';route()});
 
