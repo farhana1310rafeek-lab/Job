@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareerBridge – Student Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f8;--surface:#fff;--ink:#0f1b2d;--muted:#5b6778;--line:#dbe1ea;--brand:#1d4ed8;--brand-ink:#fff;--err:#b42318;--ok:#067647;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#121b2e;--ink:#eaf0fa;--muted:#93a1b8;--line:#25324b;--brand:#4f8cff;--brand-ink:#08111f;--err:#ff8a7a;--ok:#4fd1a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#121b2e;--ink:#eaf0fa;--muted:#93a1b8;--line:#25324b;--brand:#4f8cff;--brand-ink:#08111f;--err:#ff8a7a;--ok:#4fd1a0;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:#0f1b2d;color:#fff;border-bottom:3px solid #1d4ed8}
+.top div{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.top a{color:#c9d4e6;font-size:14px;text-decoration:none;padding:6px 12px;border:1px solid #34476a;border-radius:6px}
+.top a:hover{color:#fff;border-color:#6b84b3}
+.wrap{max-width:760px;margin:0 auto;padding:30px 20px 48px}
+.wrap.wide{max-width:960px}
+h1{font-size:clamp(24px,3.4vw,30px);margin:0 0 6px;letter-spacing:-.015em}
+h2{margin:0 0 6px;font-size:20px}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:30px;box-shadow:0 1px 2px rgba(15,27,45,.06),0 6px 20px rgba(15,27,45,.05)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.card{padding:22px}}
+.sec{font-size:16px;font-weight:700;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sec:not(:first-child){margin-top:30px}
+.field{margin-bottom:18px}
+label,.lbl{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+input[type=text],input[type=password],input[type=number],select{width:100%;padding:10px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative;margin:0}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{display:inline-block;padding:9px 16px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);font-weight:500;font-size:14px;cursor:pointer}
+.chip input:checked+span{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.drop{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px dashed var(--line);border-radius:8px;background:var(--bg)}
+.thumb{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+.drop input{font:inherit;font-size:13px;max-width:100%;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.err{color:var(--err);font-size:13px;margin-top:4px}
+.invalid input,.invalid select,.invalid .drop{border-color:var(--err)}
+.actions{display:flex;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn2{padding:11px 18px;font-weight:600;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+.go{flex:1;min-width:140px;padding:12px 18px;font-weight:600;border:0;border-radius:8px;background:var(--brand);color:var(--brand-ink)}
+.go:hover{filter:brightness(1.1)}
+.note{margin-top:12px;font-size:13.5px;min-height:20px;color:var(--muted)}
+.pv{display:none}
+.pvhead{display:flex;gap:20px;align-items:center;margin-bottom:18px}
+.pvhead img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line);flex:none}
+.pvhead p{margin:0;color:var(--muted);font-weight:500}
+dl{margin:0;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;text-align:right}
+.done{display:none;text-align:center}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;font-size:30px;line-height:56px;margin:0 auto 12px}
+.done .actions{justify-content:center;border:0;padding:0}
+.done .go{flex:0 0 auto}
+.login{max-width:380px;margin:30px auto 0}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar input{max-width:260px}
+.bar .actions{margin:0;padding:0;border:0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--bg);font-weight:600}
+td img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
+tr:last-child td{border-bottom:0}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.stat{font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1d4ed8"/><path d="M6 17l7-9 7 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>CareerBridge</span>
+  <a href="#admin" id="navlink">Admin login</a>
+</div></header>
+
+<main id="v-form" class="wrap">
+  <h1>Student registration</h1>
+  <p class="sub">Complete your profile to be considered by hiring partners. All fields are required.</p>
+
+  <form id="f" class="card" novalidate>
+    <h3 class="sec">Personal details</h3>
+    <div class="field" id="g-name"><label for="name">Full name</label><input type="text" id="name" autocomplete="name" placeholder="e.g. Priya Raman"><div class="err"></div></div>
+    <div class="row">
+      <div class="field" id="g-age"><label for="age">Age</label><input type="number" id="age" min="18" max="40" inputmode="numeric" placeholder="21"><div class="err"></div></div>
+      <div class="field" id="g-gender"><span class="lbl">Gender</span>
+        <div class="seg" role="radiogroup" aria-label="Gender">
+          <label class="chip"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+          <label class="chip"><input type="radio" name="gender" value="Male"><span>Male</span></label>
+          <label class="chip"><input type="radio" name="gender" value="Other"><span>Other</span></label>
+        </div><div class="err"></div></div>
+    </div>
+    <h3 class="sec">Education and career</h3>
+    <div class="row">
+      <div class="field" id="g-degree"><label for="degree">Degree</label><select id="degree"><option value="">Select degree</option><option>B.Sc CS</option><option>BCA</option><option>M.Sc CS</option><option>MCA</option></select><div class="err"></div></div>
+      <div class="field" id="g-role"><label for="role">Job role</label><select id="role"><option value="">Select job role</option><option>Developer</option><option>Analyst</option><option>Tester</option><option>Software Architect</option></select><div class="err"></div></div>
+    </div>
+    <div class="field" id="g-company"><span class="lbl">Preferred companies</span>
+      <div class="seg">
+        <label class="chip"><input type="checkbox" name="company" value="Zoho"><span>Zoho</span></label>
+        <label class="chip"><input type="checkbox" name="company" value="Wipro"><span>Wipro</span></label>
+        <label class="chip"><input type="checkbox" name="company" value="Infosys"><span>Infosys</span></label>
+        <label class="chip"><input type="checkbox" name="company" value="Microsoft"><span>Microsoft</span></label>
+        <label class="chip"><input type="checkbox" name="company" value="Google"><span>Google</span></label>
+      </div><div class="hint">Choose one or more.</div><div class="err"></div></div>
+    <h3 class="sec">Profile photo</h3>
+    <div class="field" id="g-photo"><span class="lbl">Passport-size photo</span>
+      <div class="drop"><img class="thumb" id="thumb" alt="">
+        <div><input type="file" id="photo" accept="image/png,image/jpeg,image/webp" aria-label="Upload photo"><div class="hint">JPG, PNG or WebP, up to 2 MB.</div></div>
+      </div><div class="err"></div></div>
+    <div class="actions">
+      <button type="button" class="btn2" id="clear">Clear form</button>
+      <button type="button" class="btn2" id="save">Save profile</button>
+      <button type="submit" class="go">Preview</button>
+    </div>
+    <div class="note" id="note" role="status"></div>
+  </form>
+
+  <section class="card pv" id="pv" aria-label="Preview">
+    <h2>Preview your details</h2>
+    <p class="sub">Check everything before you submit.</p>
+    <div class="pvhead"><img id="pph" alt="Your photo"><div><h2 id="pn" style="margin:0"></h2><p id="pr"></p></div></div>
+    <dl>
+      <div><dt>Gender</dt><dd id="pg"></dd></div>
+      <div><dt>Age</dt><dd id="pa"></dd></div>
+      <div><dt>Degree</dt><dd id="pd"></dd></div>
+      <div><dt>Preferred companies</dt><dd id="pc"></dd></div>
+    </dl>
+    <div class="actions">
+      <button type="button" class="btn2" id="edit">Edit details</button>
+      <button type="button" class="btn2" id="dl1">Download PDF</button>
+      <button type="button" class="go" id="submit">Submit</button>
+    </div>
+    <div class="note" id="note2" role="status"></div>
+  </section>
+
+  <section class="card done" id="done" role="status">
+    <div class="tick" aria-hidden="true">✓</div>
+    <h2>Profile submitted</h2>
+    <p class="sub" style="margin-bottom:0">Thanks, <b id="dn"></b>. Your details have been sent to the placement team.</p>
+    <div class="actions" style="margin-top:20px">
+      <button type="button" class="btn2" id="dl2">Download PDF</button>
+      <button type="button" class="go" id="again">Add another student</button>
+    </div>
+  </section>
+</main>
+
+<main id="v-login" class="wrap" hidden>
+  <form id="lf" class="card login" novalidate>
+    <h2>Admin sign in</h2>
+    <p class="sub">Sign in to view submitted student profiles.</p>
+    <div class="field"><label for="u">Username</label><input type="text" id="u" autocomplete="off"></div>
+    <div class="field"><label for="p">Password</label><input type="password" id="p" autocomplete="off"></div>
+    <div class="err" id="lerr" role="alert"></div>
+    <div class="actions"><button type="submit" class="go">Sign in</button></div>
+  </form>
+</main>
+
+<main id="v-admin" class="wrap wide" hidden>
+  <div class="bar">
+    <div><h1 style="margin:0">Student submissions</h1><span class="stat" id="stat"></span></div>
+    <div class="actions">
+      <input type="text" id="q" placeholder="Search name, degree, role…" aria-label="Search submissions">
+      <button type="button" class="btn2" id="csv">Download CSV</button>
+      <button type="button" class="btn2" id="out">Sign out</button>
+    </div>
+  </div>
+  <div class="note" id="anote"></div>
+  <div class="tw"><table><thead><tr><th>Photo</th><th>Name</th><th>Gender</th><th>Age</th><th>Degree</th><th>Job role</th><th>Companies</th><th>Submitted</th></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="empty" hidden>No submissions yet.</div></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var KEY='sp-draft',LKEY='sp-local',IDS=['g-name','g-age','g-gender','g-degree','g-role','g-company','g-photo'];
+  var blank="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c5cdd9'/%3E%3Ccircle cx='32' cy='25' r='11' fill='%23f4f6f9'/%3E%3Cellipse cx='32' cy='58' rx='20' ry='15' fill='%23f4f6f9'/%3E%3C/svg%3E";
+  var photoData='',f=$('f'),db=null,dlCap=null,authed=false,rows=[],unsub=null,lastRec=null;
+  $('thumb').src=blank;
+
+  /* CONFIG: paste your Google Apps Script web app URL (see README.md) */
+  var SHEET_URL='https://script.google.com/macros/s/AKfycbxDrbAdawmDreyrWg-vwcHCYhKwB2EPtpPgL7FPnK0jzyNV5w1BoTgwlGc3FqEIaVuHbw/exec';
+  var cred=null;
+  async function api(payload){
+    var res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(payload)});
+    return res.json();
+  }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function okImg(s){return typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(s)}
+  function note(id,m,ok){var n=$(id);n.textContent=m;n.style.color=ok?'var(--ok)':'var(--muted)'}
+  function setErr(id,m){var g=$(id);g.classList.toggle('invalid',!!m);g.querySelector('.err').textContent=m}
+  function vals(){
+    var g=f.querySelector('input[name=gender]:checked');
+    var c=[].map.call(f.querySelectorAll('input[name=company]:checked'),function(x){return x.value});
+    return {name:$('name').value.trim(),age:$('age').value,gender:g?g.value:'',degree:$('degree').value,role:$('role').value,companies:c};
+  }
+  async function saveFile(name,data,type){
+    try{ if(dlCap){await dlCap.save({filename:name,data:new Blob([data],{type:type})});return} }catch(e){ if(e&&e.code==='declined')return }
+    var u=URL.createObjectURL(new Blob([data],{type:type})),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);
+  }
+
+  /* photo: resize to a small square JPEG so it stores compactly */
+  $('photo').addEventListener('change',function(e){
+    var file=e.target.files[0];setErr('g-photo','');
+    if(!file){photoData='';$('thumb').src=blank;return}
+    if(!/^image\/(png|jpe?g|webp)$/.test(file.type)){setErr('g-photo','Choose a JPG, PNG or WebP image.');e.target.value='';return}
+    if(file.size>2*1024*1024){setErr('g-photo','Photo is larger than 2 MB. Choose a smaller one.');e.target.value='';return}
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=240;
+      c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);
+      photoData=c.toDataURL('image/jpeg',.82);$('thumb').src=photoData;URL.revokeObjectURL(url);
+    };
+    im.onerror=function(){setErr('g-photo','That image could not be read. Try another.');URL.revokeObjectURL(url)};
+    im.src=url;
+  });
+
+  function validate(){
+    var v=vals(),ok=true,first=null;
+    function chk(id,bad,msg){setErr(id,bad?msg:'');if(bad){ok=false;if(!first)first=id}}
+    chk('g-name',v.name.length<2||!/^[A-Za-z .'’-]+$/.test(v.name),'Enter your full name using letters only.');
+    var a=+v.age;chk('g-age',!v.age||a<18||a>40,'Enter an age between 18 and 40.');
+    chk('g-gender',!v.gender,'Select your gender.');
+    chk('g-degree',!v.degree,'Select your degree.');
+    chk('g-role',!v.role,'Select a job role.');
+    chk('g-company',!v.companies.length,'Choose at least one company.');
+    chk('g-photo',!photoData,'Upload a photo.');
+    if(first)$(first).querySelector('input,select').focus();
+    return ok;
+  }
+
+  /* form -> preview -> submit */
+  f.addEventListener('submit',function(e){
+    e.preventDefault();if(!validate())return;
+    var v=vals();
+    $('pph').src=photoData;$('pn').textContent=v.name;$('pr').textContent=v.role;
+    $('pg').textContent=v.gender;$('pa').textContent=v.age;$('pd').textContent=v.degree;$('pc').textContent=v.companies.join(', ');
+    note('note2','',false);f.hidden=true;f.style.display='none';$('pv').style.display='block';$('pv').scrollIntoView();
+  });
+  $('edit').addEventListener('click',function(){$('pv').style.display='none';f.style.display='';f.hidden=false;f.scrollIntoView()});
+
+  function profileHtml(v,photo){
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>'+esc(v.name)+' – Student profile</title><style>body{font-family:Arial,sans-serif;max-width:560px;margin:40px auto;color:#0f1b2d}h1{margin:0}.h{border-bottom:3px solid #1d4ed8;padding-bottom:12px;margin-bottom:20px;font-size:14px;color:#1d4ed8;font-weight:bold}img{width:120px;height:120px;border-radius:50%;object-fit:cover;float:right}table{width:100%;border-collapse:collapse;clear:both;margin-top:24px}td{padding:10px 0;border-bottom:1px solid #dbe1ea}td:first-child{color:#5b6778;width:40%}</style></head><body><div class="h">CareerBridge – Student registration</div>'+(okImg(photo)?'<img src="'+photo+'" alt="Photo">':'')+'<h1>'+esc(v.name)+'</h1><p>'+esc(v.role)+'</p><table><tr><td>Gender</td><td>'+esc(v.gender)+'</td></tr><tr><td>Age</td><td>'+esc(v.age)+'</td></tr><tr><td>Degree</td><td>'+esc(v.degree)+'</td></tr><tr><td>Preferred companies</td><td>'+esc(v.companies.join(', '))+'</td></tr></table></body></html>';
+  }
+  function dlForm(rec){
+    var v=rec||vals(),photo=rec?rec.photo:photoData,base=(v.name||'student').replace(/[^A-Za-z0-9]+/g,'_')+'_profile';
+    var J=window.jspdf&&window.jspdf.jsPDF;
+    if(!J){saveFile(base+'.html',profileHtml(v,photo),'text/html');return}
+    var d=new J({unit:'pt',format:'a4'}),W=d.internal.pageSize.getWidth();
+    d.setFillColor(15,27,45);d.rect(0,0,W,70,'F');d.setFillColor(29,78,216);d.rect(0,70,W,4,'F');
+    d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(18);d.text('CareerBridge',40,36);
+    d.setFont('helvetica','normal');d.setFontSize(11);d.text('Student registration form',40,55);
+    d.setTextColor(15,27,45);d.setFont('helvetica','bold');d.setFontSize(22);d.text(d.splitTextToSize(v.name,W-230),40,125);
+    d.setFont('helvetica','normal');d.setFontSize(13);d.setTextColor(91,103,120);d.text(String(v.role),40,150);
+    if(okImg(photo)){try{d.addImage(photo,'JPEG',W-150,100,110,110)}catch(e){}d.setDrawColor(219,225,234);d.rect(W-150,100,110,110)}
+    var y=250;
+    [['Gender',v.gender],['Age',String(v.age)],['Degree',v.degree],['Job role',v.role],['Preferred companies',(v.companies||[]).join(', ')]].forEach(function(r){
+      var lines=d.splitTextToSize(String(r[1]),W-260);
+      d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(91,103,120);d.text(r[0],40,y);
+      d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(15,27,45);d.text(lines,220,y);
+      y+=lines.length*15+10;d.setDrawColor(219,225,234);d.line(40,y-12,W-40,y-12);y+=14;
+    });
+    d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(91,103,120);
+    d.text('Generated on '+new Date().toLocaleDateString(),40,d.internal.pageSize.getHeight()-30);
+    saveFile(base+'.pdf',d.output('arraybuffer'),'application/pdf');
+  }
+  $('dl1').addEventListener('click',function(){dlForm(null)});
+  $('dl2').addEventListener('click',function(){dlForm(lastRec)});
+
+  function local(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return []}}
+  $('submit').addEventListener('click',async function(){
+    var b=$('submit'),v=vals();b.disabled=true;note('note2','Submitting…',false);
+    var rec={name:v.name,gender:v.gender,age:+v.age,degree:v.degree,role:v.role,companies:v.companies,photo:photoData,submittedAt:new Date().toISOString()};
+    var id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);rec.id=id;
+    try{
+      var j=await api({action:'submit',record:rec});
+      if(!j.ok)throw new Error(j.error||'failed');
+    }catch(e){b.disabled=false;note('note2','Could not submit. Check your connection and try again.',false);return}
+    lastRec=rec;try{localStorage.removeItem(KEY)}catch(e){}
+    $('dn').textContent=rec.name;$('pv').style.display='none';$('done').style.display='block';b.disabled=false;
+  });
+
+  function resetForm(){
+    f.reset();photoData='';$('thumb').src=blank;IDS.forEach(function(i){setErr(i,'')});
+  }
+  $('clear').addEventListener('click',function(){resetForm();try{localStorage.removeItem(KEY)}catch(e){}note('note','Form cleared.',false);$('name').focus()});
+  $('again').addEventListener('click',function(){resetForm();note('note','',false);$('done').style.display='none';f.style.display='';f.hidden=false;$('name').focus()});
+  $('save').addEventListener('click',function(){
+    var v=vals();v.photo=photoData;
+    try{localStorage.setItem(KEY,JSON.stringify(v));note('note','Profile saved on this device. You can return and finish later.',true)}
+    catch(e){note('note','Could not save on this device. Try submitting instead.',false)}
+  });
+  (function(){try{
+    var s=localStorage.getItem(KEY);if(!s)return;var v=JSON.parse(s);
+    $('name').value=v.name||'';$('age').value=v.age||'';$('degree').value=v.degree||'';$('role').value=v.role||'';
+    [].forEach.call(f.querySelectorAll('input[name=gender]'),function(x){x.checked=x.value===v.gender});
+    [].forEach.call(f.querySelectorAll('input[name=company]'),function(x){x.checked=(v.companies||[]).indexOf(x.value)>-1});
+    if(okImg(v.photo)){photoData=v.photo;$('thumb').src=photoData}
+    note('note','Your saved profile has been restored.',true);
+  }catch(e){}})();
+
+  /* admin */
+  $('lf').addEventListener('submit',async function(e){
+    e.preventDefault();var u=$('u').value.trim(),pw=$('p').value;$('lerr').textContent='Checking…';
+    try{
+      var j=await api({action:'list',u:u,k:pw});
+      if(!j.ok){$('lerr').textContent=j.error==='unauthorized'?'Incorrect username or password.':'Could not sign in: '+j.error;return}
+      authed=true;cred={u:u,k:pw};$('p').value='';$('lerr').textContent='';location.hash='admin';route();
+    }catch(err){$('lerr').textContent='Could not reach Google Sheets. Check the SHEET_URL setting.'}
+  });
+  $('out').addEventListener('click',function(){authed=false;cred=null;rows=[];$('u').value='';location.hash='';route()});
+
+  async function loadAdmin(){
+    note('anote','Loading submissions…',false);
+    try{
+      var j=await api({action:'list',u:cred.u,k:cred.k});
+      if(!j.ok)throw new Error(j.error);
+      rows=j.rows;note('anote','',false);
+    }catch(e){rows=[];note('anote','Could not load submissions from Google Sheets.',false)}
+    draw();
+  }
+  function draw(){
+    var q=$('q').value.trim().toLowerCase(),tb=$('tb');
+    var list=rows.slice().sort(function(a,b){return String(b.submittedAt).localeCompare(String(a.submittedAt))}).filter(function(r){
+      return !q||[r.name,r.degree,r.role,r.gender,(r.companies||[]).join(' ')].join(' ').toLowerCase().indexOf(q)>-1});
+    tb.textContent='';
+    list.forEach(function(r){
+      var tr=document.createElement('tr'),td=document.createElement('td');
+      if(/^https:\/\/drive\.google\.com\//.test(r.photoUrl||'')){var im=document.createElement('img');im.src=r.photoUrl;im.alt='';td.appendChild(im)}
+      tr.appendChild(td);
+      [r.name,r.gender,r.age,r.degree,r.role,(r.companies||[]).join(', '),r.submittedAt?new Date(r.submittedAt).toLocaleString():''].forEach(function(t){
+        var c=document.createElement('td');c.textContent=t==null?'':t;tr.appendChild(c)});
+      tb.appendChild(tr);
+    });
+    $('empty').hidden=list.length>0;$('empty').textContent=rows.length?'No matches.':'No submissions yet.';
+    $('stat').textContent=list.length+' of '+rows.length+' shown';
+  }
+  $('q').addEventListener('input',draw);
+  function cell(v){var s=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+  $('csv').addEventListener('click',function(){
+    var out=[['Name','Gender','Age','Degree','Job role','Preferred companies','Submitted at']];
+    rows.slice().sort(function(a,b){return String(a.submittedAt).localeCompare(String(b.submittedAt))}).forEach(function(r){
+      out.push([r.name,r.gender,r.age,r.degree,r.role,(r.companies||[]).join('; '),r.submittedAt]);
+    });
+    saveFile('student-submissions.csv','\ufeff'+out.map(function(r){return r.map(cell).join(',')}).join('\r\n'),'text/csv');
+  });
+
+  function route(){
+    var admin=location.hash==='#admin';
+    $('v-form').hidden=admin;
+    $('v-login').hidden=!admin||authed;
+    $('v-admin').hidden=!admin||!authed;
+    $('navlink').textContent=admin?'Back to form':'Admin login';
+    $('navlink').setAttribute('href',admin?'#':'#admin');
+    if(admin&&authed)loadAdmin();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
